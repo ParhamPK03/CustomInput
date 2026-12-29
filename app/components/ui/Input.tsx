@@ -45,3 +45,43 @@ export interface InputProps extends Omit<
 }
 
 /* -------------------------------- Component ------------------------------- */
+const sizeClasses: Record<InputSize, string> = {
+  sm: "h-8 px-2.5 text-sm",
+  md: "h-10 px-3.5 text-sm",
+  lg: "h-12 px-4 text-base",
+};
+
+const baseInputClasses =
+  "w-full rounded-lg border bg-white text-gray-900 placeholder:text-gray-400 " +
+  "transition-colors duration-200 outline-none " +
+  "disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400 " +
+  "focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500";
+
+const errorInputClasses =
+  "border-red-500 focus:border-red-500 focus:ring-red-500/20";
+
+const normalInputClasses = "border-gray-300 hover:border-gray-400";
+
+export function Input({
+  label,
+  error,
+  helperText,
+  beforeIcon,
+  afterIcon,
+  size = "md",
+  isRequired = false,
+  classNames = {},
+  styles = {},
+  ref,
+  id,
+  disabled,
+  ...restProps
+}: InputProps) {
+  const inputId = id || restProps.name || undefined;
+
+  const hasError = Boolean(error);
+
+  return <div></div>;
+}
+
+export default Input;

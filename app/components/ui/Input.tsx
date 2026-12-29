@@ -81,7 +81,91 @@ export function Input({
 
   const hasError = Boolean(error);
 
-  return <div></div>;
+  return (
+    <div
+      className={`flex flex-col gap-1.5 ${classNames.root ?? ""}`}
+      style={styles.root}
+    >
+      {/* Label */}
+      {label && (
+        <label
+          htmlFor={inputId}
+          className={`text-sm font-medium text-gray-700 ${classNames.label ?? ""}`}
+          style={styles.label}
+        >
+          {label}
+          {isRequired && <span className="ml-0.5 text-red-500">*</span>}
+        </label>
+      )}
+
+      {/* Input Wrapper */}
+      <div
+        className={`relative flex items-center ${classNames.inputWrapper ?? ""}`}
+        style={styles.inputWrapper}
+      >
+        {/* Before Icon */}
+        {beforeIcon && (
+          <span
+            className={`pointer-events-none absolute left-3 flex items-center text-gray-400 ${classNames.beforeIcon ?? ""}`}
+            style={styles.beforeIcon}
+          >
+            {beforeIcon}
+          </span>
+        )}
+
+        <input
+          ref={ref}
+          id={inputId}
+          disabled={disabled}
+          aria-invalid={hasError}
+          aria-required={isRequired}
+          className={[
+            baseInputClasses,
+            sizeClasses[size],
+            hasError ? errorInputClasses : normalInputClasses,
+            beforeIcon ? "pl-9" : "",
+            afterIcon ? "pr-9" : "",
+            classNames.input ?? "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          style={styles.input}
+          {...restProps}
+        />
+
+        {/* After Icon */}
+        {afterIcon && (
+          <span
+            className={`pointer-events-none absolute right-3 flex items-center text-gray-400 ${classNames.afterIcon ?? ""}`}
+            style={styles.afterIcon}
+          >
+            {afterIcon}
+          </span>
+        )}
+      </div>
+
+      {/* Error Message */}
+      {error && (
+        <p
+          className={`text-xs text-red-500 ${classNames.errorMessage ?? ""}`}
+          style={styles.errorMessage}
+          role="alert"
+        >
+          {error}
+        </p>
+      )}
+
+      {/* Helper Text (only when no error) */}
+      {!error && helperText && (
+        <p
+          className={`text-xs text-gray-500 ${classNames.helperText ?? ""}`}
+          style={styles.helperText}
+        >
+          {helperText}
+        </p>
+      )}
+    </div>
+  );
 }
 
 export default Input;
